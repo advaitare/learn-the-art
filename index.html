@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn the ART</title>
+<meta name="claude:search" content="Learn the ART, a photography learning site by Advait Tare. A scrolling parallax website that explains how a camera works in plain language for beginners. Each feature (aperture, shutter speed, ISO, exposure, focus, zoom, white balance and light through the day) gets an everyday analogy such as your eye's pupil, a sparkler, brightening a phone photo or making toast, with an illustration that changes as you scroll. It ends in a camera playground where you adjust every setting on a street scene with a cyclist at dawn, day, golden hour, evening, dusk or night. A second "Keep learning" view adds settings cheat cards, composition, phone tips, camera modes, common mistakes, a recreate-this-photo game, light on faces and a copyable cheat sheet. A Devices view shows simplified iPhone, Samsung Galaxy and camera screens with numbered steps for focus, brightness, background blur, night shots, motion and manual control.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-top:72px}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--soft:light-dark(#f4f2ee,#1c1d22);--ink:light-dark(#1b1c22,#f2f1ed);--mute:light-dark(#62646c,#a6a7ae);--line:light-dark(#e4e2dd,#2d2f35);--acc:#e0301e;--ok:light-dark(#1f8a5c,#4fc68f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.06;margin:0;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(20px,5vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<span id="top"></span>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.brand{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
+.brand .bt{display:inline-block;white-space:nowrap;padding:0 2px;overflow:visible}
+.brand .art{font-weight:800;color:var(--acc);display:inline;padding-left:1px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.hn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.hn::-webkit-scrollbar{display:none}
+header .wrap{gap:12px}
+.hn a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.hn a[aria-current=page]{color:var(--ink)}
+.hn a.cta{background:var(--ink);color:var(--bg);padding:10px 16px}
+@media(max-width:640px){.brand .lt{display:none}}
+.hn .sm{display:none}
+@media(max-width:430px){.hn .lg{display:none}.hn .sm{display:inline}.hn{gap:2px}.hn a{padding:10px 9px;font-size:14px}.hn a.cta{padding:10px 14px}.brand{gap:8px}}
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#c9d6f0,#f8cfae 70%)}
+#hero .ly{position:absolute;left:0;right:0;bottom:0;width:100%;will-change:transform}
+#hero svg.ly{height:100%}
+.sunh{position:absolute;left:62%;top:38%;width:min(26vw,220px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff6e0 35%,#ffe2b8 55%,#ffe2b800 72%)}
+.ht{position:absolute;left:0;right:0;top:clamp(96px,16vh,160px);text-align:center;color:#1b1c2a}
+.ht h1{font-size:clamp(40px,7vw,84px);max-width:12ch;margin:0 auto}
+.ht p{font-size:clamp(17px,2vw,21px);max-width:34ch;margin:18px auto 0;color:#3b3d52}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#e9e6f2;font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cue span{width:2px;height:28px;background:#e9e6f2;border-radius:1px;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(8px);opacity:.4}}
+</style>
+<header><div class="wrap"><a class="brand" href="#top" data-nav="1"><i></i><span class="bt"><span class="lt">Learn the </span><b class="art">ART</b></span></a><nav class="hn"><a href="#top" data-nav="1">Basics</a><a href="#more" data-nav="2"><span class="lg">Learn more</span><span class="sm">More</span></a><a href="#devices" data-nav="3">Devices</a><a href="#play" class="cta">Try it</a></nav></div></header>
+<div id="p1">
+<section id="hero" aria-label="Introduction">
+<div class="sunh" data-sp=".7"></div>
+<svg class="ly" data-sp=".6" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 560 L180 420 L300 500 L470 360 L640 520 L820 390 L980 480 L1150 350 L1300 470 L1440 410 V800 H0Z" fill="#a9a6c9"/></svg>
+<svg class="ly" data-sp=".45" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 610 C200 540 380 560 560 600 S960 540 1140 580 S1360 560 1440 570 V800 H0Z" fill="#8486b3"/></svg>
+<svg class="ly" data-sp=".3" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#5f6390"><rect x="120" y="560" width="70" height="140"/><rect x="200" y="520" width="50" height="180"/><path d="M260 700V580l40-30 40 30v120z"/><rect x="360" y="545" width="80" height="155"/><rect x="980" y="540" width="60" height="160"/><rect x="1050" y="500" width="90" height="200"/><path d="M1150 700V570l45-35 45 35v130z"/><rect x="1250" y="555" width="70" height="145"/></g><path d="M0 660 C300 630 520 650 760 660 S1200 640 1440 650 V800 H0Z" fill="#5f6390"/></svg>
+<svg class="ly" data-sp=".12" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 720 C260 680 520 700 760 690 S1220 670 1440 700 V800 H0Z" fill="#33375a"/>
+<g transform="translate(840 650)" fill="none" stroke="#33375a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="22" r="22"/><circle cx="64" cy="22" r="22"/><path d="M0 22 L26 22 L42-8 L16-8 Z M26 22 L14-16 M42-8 L64 22"/><path d="M14-18 L34-48 L46-22" stroke-width="8"/><circle cx="48" cy="-62" r="9" fill="#33375a"/></g></svg>
+<div class="ht" data-sp=".5"><h1>Your camera, explained simply</h1><p>No jargon. Each setting gets an everyday comparison, then you try them all yourself.</p></div>
+<div class="cue">Scroll<span></span></div>
+</section>
+
+<style>
+.intro{padding-block:clamp(56px,9vw,120px);background:#33375a;color:#f2f1f8}
+.intro p{font-size:clamp(24px,3.4vw,38px);font-weight:600;line-height:1.3;max-width:28ch;margin:0}
+.intro p em{font-style:normal;color:#ffb8a8}
+.feat{padding-block:clamp(48px,8vw,110px)}
+.feat:nth-of-type(even){background:var(--soft)}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.feat.flip .art{order:2}
+@media(max-width:820px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .art{order:0}}
+.art{border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -36px #0007}
+.art svg{display:block;width:100%;height:100%}
+.art text{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600}
+.kick{color:var(--acc);font-weight:600;margin-bottom:10px}
+.feat h2{font-size:clamp(34px,4.6vw,54px)}
+.plain{font-size:clamp(20px,2.2vw,24px);margin:10px 0 18px;font-weight:600}
+.like{border-left:4px solid var(--acc);padding:4px 0 4px 18px;margin:0 0 18px;font-size:18px}
+.like b{display:block;font-size:15px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.inp{color:var(--mute);margin:0}
+.inp b{color:var(--ink)}
+.feat ul{margin:0 0 18px;padding-left:20px}
+</style>
+<section class="intro"><div class="wrap"><p>A camera works a lot like your eye. It lets in <em>light</em>, decides <em>how much</em>, and chooses <em>what to keep sharp</em>. Here is every part, one at a time.</p></div></section>
+
+<section class="feat" id="f1"><div class="wrap">
+<div class="art" id="a1"><svg viewBox="0 0 400 300" aria-label="An eye whose pupil widens as the room darkens"><g id="sun1"><circle cx="340" cy="56" r="22" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="4" stroke-linecap="round"><path d="M340 20v-10M340 102v-10M304 56h-10M386 56h-10M314 30l-7-7M373 89l7 7M314 82l-7 7M373 23l7-7"/></g></g><path d="M60 150 Q200 40 340 150 Q200 260 60 150Z" fill="#fff" stroke="#2b2b33" stroke-width="5"/><circle cx="200" cy="150" r="66" fill="#3f7f86"/><circle cx="200" cy="150" r="56" fill="none" stroke="#2f6369" stroke-width="3"/><circle id="pu1" cx="200" cy="150" r="16" fill="#111"/><circle cx="222" cy="128" r="9" fill="#fff" opacity=".85"/><text id="t1" x="200" y="282" text-anchor="middle" font-size="20" fill="#2b2b33">f/16 · small opening</text></svg></div>
+<div><div class="kick">Aperture</div><h2>How wide the lens opens</h2><p class="plain">More opening, more light.</p>
+<div class="like"><b>It's like</b>the pupil of your eye. Walk into a dark room and it opens wide to catch more light. Step into sunshine and it shrinks.</div>
+<p class="inp"><b>In a photo:</b> a wide opening also makes the background soft and blurry. Odd but true: a <b>small number</b> like f/1.8 means a <b>big opening</b>.</p></div>
+</div></section>
+
+<section class="feat flip" id="f2"><div class="wrap">
+<div class="art" id="a2" style="background:#141a30"><svg viewBox="0 0 400 300" aria-label="A sparkler trail that grows longer the longer the shutter is open"><defs><filter id="glo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="#fff" opacity=".6"><circle cx="40" cy="30" r="1.5"/><circle cx="120" cy="60" r="1"/><circle cx="300" cy="24" r="1.4"/><circle cx="360" cy="80" r="1"/></g><path id="tr2" d="M40 170 C 90 70, 140 250, 200 160 S 310 60, 360 150" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-linecap="round" filter="url(#glo)"/><circle id="sp2" cx="40" cy="170" r="9" fill="#fff6d0" filter="url(#glo)"/><text id="t2" x="200" y="272" text-anchor="middle" font-size="20" fill="#e8e6f2">Open for 1/1000 s</text></svg></div>
+<div><div class="kick">Shutter speed</div><h2>How long the camera looks</h2><p class="plain">Longer look, more light, more blur.</p>
+<div class="like"><b>It's like</b>a photo of someone waving a sparkler at night. Snap it quickly and you see one dot. Leave the camera looking longer and the dot becomes a glowing line.</div>
+<p class="inp"><b>In a photo:</b> fast (1/1000) freezes a cyclist mid-pedal. Slow (1/15) turns them into a smooth streak.</p></div>
+</div></section>
+
+<section class="feat" id="f3"><div class="wrap">
+<div class="art" id="a3" style="background:#e6e0f4"><svg viewBox="0 0 400 300" aria-label="A dark photo on a phone getting brighter and grainier as the brightness slider moves up"><defs><filter id="hs"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="scr"><rect x="142" y="30" width="116" height="190" rx="8"/></clipPath></defs><rect x="130" y="12" width="140" height="256" rx="24" fill="#1d1e24"/><g clip-path="url(#scr)"><rect x="142" y="30" width="116" height="190" fill="#2a3a78"/><circle cx="226" cy="64" r="14" fill="#f4f1e2"/><path d="M142 170 C180 150 220 156 258 164 V220 H142Z" fill="#3e5a4a"/><rect x="166" y="128" width="54" height="48" fill="#c98a5a"/><path d="M160 130 L193 104 L226 130Z" fill="#8a3e2e"/><rect x="180" y="142" width="14" height="14" fill="#ffd36b"/><rect x="200" y="152" width="12" height="24" fill="#5a3a2a"/><rect id="dk3" x="142" y="30" width="116" height="190" fill="#000" opacity=".75"/><rect id="hz3" x="142" y="30" width="116" height="190" filter="url(#hs)" opacity="0" style="mix-blend-mode:overlay"/></g><circle cx="160" cy="246" r="5" fill="none" stroke="#c9c9d1" stroke-width="2"/><path d="M174 246 H246" stroke="#4a4b55" stroke-width="5" stroke-linecap="round"/><path id="fl3" d="M174 246 H174" stroke="#f2f1ed" stroke-width="5" stroke-linecap="round"/><circle id="kb3" cx="174" cy="246" r="8" fill="#f2f1ed"/><text id="t3" x="200" y="292" text-anchor="middle" font-size="17" fill="#2e2a44">ISO 100 · dark but clean</text></svg></div>
+<div><div class="kick">ISO</div><h2>How sensitive the camera is</h2><p class="plain">Turn it up when it's dark.</p>
+<div class="like"><b>It's like</b>brightening a dark photo on your phone. Drag the brightness up and you can see more, but the picture turns fuzzy and speckled.</div>
+<p class="inp"><b>In a photo:</b> high ISO rescues a dark scene, but adds that speckle, called "grain". Keep it as low as the light allows.</p></div>
+</div></section>
+
+<section class="feat flip" id="f4"><div class="wrap">
+<div class="art" id="a4" style="background:#fde5cc"><svg viewBox="0 0 400 300" aria-label="A slice of bread toasting from pale to golden and popping up from a toaster"><g id="ts4" transform="translate(0 70)"><path d="M150 170 V92 a22 22 0 0 1 4 -40 h92 a22 22 0 0 1 4 40 V170Z" fill="#b5762e"/><path id="tb4" d="M160 170 V96 a16 16 0 0 1 2 -34 h76 a16 16 0 0 1 2 34 V170Z" fill="#f3e0b4"/></g><rect x="100" y="150" width="200" height="118" rx="34" fill="#c3c9d2"/><rect x="100" y="150" width="200" height="22" rx="11" fill="#aab1bc"/><rect x="138" y="156" width="124" height="10" rx="5" fill="#3a3f48"/><rect x="306" y="190" width="10" height="44" rx="5" fill="#8a919c"/><rect id="lv4" x="300" y="196" width="26" height="12" rx="6" fill="#e0301e"/><circle cx="200" cy="232" r="12" fill="#aab1bc"/><text id="t4" x="200" y="294" text-anchor="middle" font-size="17" fill="#5a3a1e">Pale: too dark</text></svg></div>
+<div><div class="kick">Exposure</div><h2>How bright the photo turns out</h2><p class="plain">The three settings above, working together.</p>
+<div class="like"><b>It's like</b>making toast. Too little and it comes out pale (too dark). Too much and it's burnt (too bright). You're aiming for golden.</div>
+<ul><li><b>Aperture</b> is how hot the toaster is.</li><li><b>Shutter speed</b> is how long the bread stays in.</li><li><b>ISO</b> is how thin the slice is: thin bread toasts faster.</li></ul>
+<p class="inp">Turn one down and another up, and you still get golden toast.</p></div>
+</div></section>
+
+<section class="feat" id="f5"><div class="wrap">
+<div class="art" id="a5" style="background:#efe5d6"><svg viewBox="0 0 400 300" aria-label="A finger held up in front of a room, with focus shifting from the finger to the room"><defs><filter id="bR" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="gR" stdDeviation="0"/></filter><filter id="bF" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="gF" stdDeviation="0"/></filter></defs><g filter="url(#bR)"><rect x="40" y="40" width="130" height="100" fill="#9cc4e4"/><path d="M105 40v100M40 90h130" stroke="#fff" stroke-width="6"/><rect x="230" y="50" width="110" height="80" fill="#e0a85a"/><circle cx="270" cy="90" r="20" fill="#c86f3a"/><rect x="0" y="210" width="400" height="90" fill="#b98f66"/><rect x="250" y="150" width="90" height="60" fill="#5f7d4f"/><rect x="262" y="140" width="66" height="14" rx="6" fill="#6d8f5a"/></g><g filter="url(#bF)"><path d="M178 300 V150 a22 22 0 0 1 44 0 V300Z" fill="#e8b48e"/><path d="M186 152 a14 12 0 0 1 28 0 v14 h-28z" fill="#f6dccb"/></g><text id="t5" x="200" y="34" text-anchor="middle" font-size="18" fill="#3d3326">Looking at: your finger</text></svg></div>
+<div><div class="kick">Focus</div><h2>What stays sharp</h2><p class="plain">The camera can only focus on one distance at a time.</p>
+<div class="like"><b>It's like</b>holding a finger up in front of your face. Look at your finger and the room goes blurry. Look at the room and your finger blurs.</div>
+<p class="inp"><b>In a photo:</b> tap on your subject so the camera knows what matters.</p></div>
+</div></section>
+
+<section class="feat flip" id="f6"><div class="wrap">
+<div class="art" id="a6" style="background:#1c2a24"><svg viewBox="0 0 400 300" aria-label="A view through binoculars that zooms in on a lighthouse"><defs><clipPath id="bn"><circle cx="140" cy="140" r="96"/><circle cx="260" cy="140" r="96"/></clipPath><linearGradient id="zs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb6e0"/><stop offset="1" stop-color="#d9eefb"/></linearGradient></defs><g clip-path="url(#bn)"><g id="zm6"><rect x="0" y="0" width="400" height="300" fill="url(#zs)"/><rect y="170" width="400" height="130" fill="#3b7fa0"/><path d="M150 172 C170 160 240 160 260 172Z" fill="#4a3f38"/><path d="M196 164 L199 112 L209 112 L212 164Z" fill="#f4f1ea"/><path d="M197 140 h14 v10 h-14z M198 122 h12 v8 h-12z" fill="#e0301e"/><rect x="197" y="104" width="14" height="8" fill="#ffe58a"/><path d="M196 104 L204 94 L212 104Z" fill="#2a2a2a"/><circle cx="320" cy="60" r="14" fill="#fff6d0"/></g></g><circle cx="140" cy="140" r="96" fill="none" stroke="#0e1612" stroke-width="10"/><circle cx="260" cy="140" r="96" fill="none" stroke="#0e1612" stroke-width="10"/><text id="t6" x="200" y="280" text-anchor="middle" font-size="20" fill="#e2efe8">24mm · wide view</text></svg></div>
+<div><div class="kick">Zoom</div><h2>How close you look</h2><p class="plain">Measured in millimetres: bigger number, closer view.</p>
+<div class="like"><b>It's like</b>looking through binoculars. Far-off things fill your view, but you see less of the scene around them.</div>
+<p class="inp"><b>In a photo:</b> wide (24mm) fits in a whole street. Zoomed in (135mm) picks out one person and softens the background.</p></div>
+</div></section>
+
+<section class="feat" id="f7"><div class="wrap">
+<div class="art" id="a7" style="background:#2a2320"><svg viewBox="0 0 400 300" aria-label="A white t-shirt that looks orange under candlelight and white after correction"><g id="cd7"><rect x="52" y="170" width="24" height="70" rx="4" fill="#f2e8d8"/><path d="M64 170 c-10 -14 -4 -30 0 -40 c4 10 10 26 0 40z" fill="#ffb347"/><circle cx="64" cy="150" r="40" fill="#ffb347" opacity=".18"/></g><path id="sh7" d="M170 80 L215 64 Q240 84 265 64 L310 80 L340 120 L310 136 L300 124 L300 240 L180 240 L180 124 L170 136 L140 120Z" fill="#ffb067" stroke="#0003" stroke-width="2"/><text id="t7" x="200" y="280" text-anchor="middle" font-size="18" fill="#f3e6d6">Candlelight makes white look orange</text></svg></div>
+<div><div class="kick">White balance</div><h2>Keeping white looking white</h2><p class="plain">Every light has its own colour.</p>
+<div class="like"><b>It's like</b>a white shirt by candlelight. It actually looks orange, and in the shade it looks a bit blue. Your brain quietly fixes this; the camera needs telling.</div>
+<p class="inp"><b>In a photo:</b> "Auto" usually gets it right. If skin looks orange or snow looks blue, adjust it.</p></div>
+</div></section>
+
+<section class="feat flip" id="f8"><div class="wrap">
+<div class="art" id="a8"><svg viewBox="0 0 400 300" aria-label="The sky changing colour from dawn through night"><defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop id="g8a" offset="0"/><stop id="g8b" offset="1"/></linearGradient></defs><rect width="400" height="300" fill="url(#g8)"/><circle id="sn8" cx="60" cy="200" r="22" fill="#fff4d0"/><path d="M0 220 C80 190 160 200 240 214 S360 196 400 206 V300 H0Z" fill="#000" opacity=".35"/><path d="M0 250 C100 232 220 240 400 236 V300 H0Z" fill="#000" opacity=".5"/><text id="t8" x="200" y="282" text-anchor="middle" font-size="20" fill="#fff">Dawn</text></svg></div>
+<div><div class="kick">Light and time of day</div><h2>The same place, a different photo every hour</h2><p class="plain">Light changes colour, softness and strength.</p>
+<div class="like"><b>It's like</b>your kitchen at breakfast versus dinner. Same room, but it feels completely different.</div>
+<p class="inp"><b>In a photo:</b> golden hour (just before sunset) gives warm, soft light. Night needs a wide aperture, a slow shutter or high ISO.</p></div>
+</div></section>
+
+<style>
+#play{background:#14161c;color:#f2f1ed;padding-block:clamp(48px,7vw,96px)}
+#play .top{margin-bottom:28px}
+#play h2{font-size:clamp(36px,5vw,58px)}
+#play .top p{color:#b3b4bb;max-width:52ch;margin:12px 0 0;font-size:18px}
+.pg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:76px;z-index:2}
+@media(max-width:860px){.stage{top:0;background:#14161c;padding-block:8px;margin-inline:-4px}}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:#000}
+.shot svg{display:block;width:100%;height:auto}
+.read{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;color:#d5d5d9}
+.mz{display:flex;gap:4px}
+.mz span{padding:4px 10px;border-radius:999px;background:#262830;color:#8d8f97;font-size:13px}
+.mz span.on{background:#f2f1ed;color:#14161c}.mz span.on.mid{background:#4fc68f;color:#0d1f16}
+.ctrls{display:grid;gap:14px}
+.grp{background:#1d1f26;border:1px solid #2b2d35;border-radius:18px;padding:18px}
+.grp h3{font-size:17px;margin-bottom:12px}
+.grp .hint{color:#9a9ca4;font-size:14px;margin:0 0 8px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chips button,.two button{background:#262830;border-color:#33353e;color:#e6e6e9;font-size:15px;padding:0 8px}
+.chips button[aria-pressed=true],.two button[aria-pressed=true]{background:#f2f1ed;color:#14161c;border-color:#f2f1ed}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:6px}
+.rl output{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;color:#8d8f97;font-size:13px;margin-top:-6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#3a3c45}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#3a3c45}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#f2f1ed;border:5px solid var(--acc);margin-top:-10.5px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f2f1ed;border:5px solid var(--acc)}
+#rK::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff9a40,#ece9e2 40%,#6aa0ff)}
+#rK::-moz-range-track{background:linear-gradient(90deg,#ff9a40,#ece9e2 40%,#6aa0ff)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.act button{background:transparent;border-color:#454750;color:#f2f1ed;font-size:15px}
+.act .pri{background:var(--acc);border-color:var(--acc)}
+.notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:15px;color:#c9cad0}
+.notes li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}.notes b{color:#8d8f97;font-weight:600}
+.status{margin-top:12px;border-radius:14px;padding:12px 16px;background:#3a2422;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.status b{font-size:20px;color:#ffb4ae}.status span{color:#d5d5d9;font-size:15px}
+.status.ok{background:#173a2a}.status.ok b{color:#6fe0a8}
+.more summary{cursor:pointer;font-weight:800;font-size:17px;min-height:28px;display:flex;align-items:center}
+.more[open] summary{margin-bottom:6px}
+.more h3{margin-top:14px}
+.more .two{margin-bottom:14px}
+footer{background:#0e0f13;color:#8d8f97;font-size:15px;padding-block:36px}
+.fw{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.by{font-size:18px;color:#c9cad0}.by b{color:#fff;font-weight:800;letter-spacing:.04em}
+</style>
+<section id="play"><div class="wrap">
+<div class="top"><h2>Now you try</h2><p>Pick a time of day, then move the three sliders until the photo looks right. Stuck? Tap "Fix it for me".</p></div>
+<div class="pg">
+<div class="stage">
+<div class="shot">
+<svg id="scene" data-s="day" viewBox="0 0 800 500" role="img" aria-label="Street with a sunflower in front and a cyclist passing">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<radialGradient id="sunG"><stop offset=".25" style="stop-color:var(--sun)"/><stop offset=".4" style="stop-color:var(--sun)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#f29a0e"/></linearGradient>
+<filter id="fBg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="gBg" stdDeviation="0"/></filter>
+<filter id="fMo" x="-60%" y="-10%" width="220%" height="120%"><feGaussianBlur id="gMo" stdDeviation="0 0"/></filter>
+<filter id="fFl" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur id="gFl" stdDeviation="0"/></filter>
+<filter id="fNo"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<style>
+#scene{--s1:#3d8ad8;--s2:#cfeaff;--sun:#fffbe8;--h1:#9cc3a0;--h2:#7fae6a;--gr:#5f9443;--bd:#eadcc2;--bd2:#cdb795;--roof:#b0654a;--win:#86aecb;--tree:#3c7637;--road:#6f7176;--walk:#c9c3b6;--lamp:#4b4d52;--cloud:#fff}
+#scene[data-s=dawn]{--s1:#6d7fb8;--s2:#f7c1b0;--sun:#ffe3d0;--h1:#b6a9b8;--h2:#8f9a86;--gr:#557a48;--bd:#e6d2c6;--bd2:#c4aa9f;--roof:#9a5e55;--win:#a9b4c9;--tree:#3e5f3a;--road:#6c6b72;--walk:#c2b8b4;--cloud:#ffd9d0}
+#scene[data-s=golden]{--s1:#d9683d;--s2:#ffd99a;--sun:#fff0c8;--h1:#e2a37a;--h2:#b98a55;--gr:#7a8638;--bd:#f2c89a;--bd2:#d29466;--roof:#a24c33;--win:#ffcf86;--tree:#4c652a;--road:#7d6a5c;--walk:#d8b691;--cloud:#ffd2b0}
+#scene[data-s=evening]{--s1:#7a5ea8;--s2:#f2a68a;--sun:#ffd7b8;--h1:#b58c96;--h2:#8c7a6a;--gr:#5a6a3c;--bd:#e8bfa6;--bd2:#c69680;--roof:#8a4a40;--win:#f2c98c;--tree:#3e5530;--road:#6a5f63;--walk:#b9a39b;--cloud:#f6b8b0}
+#scene[data-s=dusk]{--s1:#1d2b5c;--s2:#6a7fb8;--h1:#3a4570;--h2:#2c3655;--gr:#1f2e2a;--bd:#3d4566;--bd2:#30375a;--roof:#252a45;--win:#ffd27a;--tree:#18301f;--road:#2f3140;--walk:#464858;--lamp:#ffe08a;--cloud:#5a6aa0}
+#scene[data-s=night]{--s1:#070c22;--s2:#28326a;--h1:#1b2440;--h2:#162034;--gr:#142118;--bd:#2a2d44;--bd2:#202338;--roof:#1a1c2c;--win:#ffcf5a;--tree:#102716;--road:#24252c;--walk:#34343d;--lamp:#ffe08a}
+.s1{stop-color:var(--s1)}.s2{stop-color:var(--s2)}
+#scene .night,#scene .lg{display:none}
+#scene[data-s=night] .night,#scene[data-s=night] .lg,#scene[data-s=dusk] .lg{display:block}
+#scene[data-s=night] .sun,#scene[data-s=dusk] .sun,#scene[data-s=night] .clouds{display:none}
+#scene[data-s=dawn] .sun{transform:translate(-520px,150px)}
+#scene[data-s=golden] .sun{transform:translate(0,140px)}
+#scene[data-s=evening] .sun{transform:translate(-60px,175px)}
+</style>
+<g id="world">
+<g id="bg">
+<rect x="-200" y="-200" width="1200" height="900" fill="url(#sky)"/>
+<g class="sun"><circle cx="640" cy="92" r="110" fill="url(#sunG)"/><circle cx="640" cy="92" r="30" fill="var(--sun)"/></g>
+<g class="night" fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="180" cy="110" r="1.2"/><circle cx="260" cy="40" r="1.8"/><circle cx="420" cy="80" r="1.3"/><circle cx="520" cy="30" r="1.6"/><circle cx="730" cy="120" r="1.4"/><circle cx="660" cy="70" r="26" fill="#f4f1e2"/><circle cx="670" cy="64" r="24" fill="#0e1534"/></g>
+<g class="clouds" fill="var(--cloud)" opacity=".9"><ellipse cx="160" cy="90" rx="70" ry="18"/><ellipse cx="190" cy="76" rx="40" ry="22"/><ellipse cx="470" cy="60" rx="56" ry="14"/><ellipse cx="495" cy="48" rx="32" ry="17"/></g>
+<path d="M0 270 C110 210 220 228 330 248 S560 196 800 236 V360 H0Z" fill="var(--h1)"/>
+<path d="M0 300 C140 262 260 280 380 292 S600 262 800 284 V360 H0Z" fill="var(--h2)"/>
+<g fill="var(--bd)"><rect x="300" y="160" width="90" height="180"/><rect x="400" y="196" width="70" height="144"/><rect x="560" y="138" width="110" height="202"/><rect x="680" y="206" width="80" height="134"/></g>
+<g fill="var(--bd2)"><rect x="372" y="160" width="18" height="180"/><rect x="652" y="138" width="18" height="202"/><rect x="455" y="196" width="15" height="144"/><rect x="742" y="206" width="18" height="134"/></g>
+<g fill="var(--roof)"><path d="M294 160 L345 128 L396 160Z"/><rect x="396" y="188" width="78" height="8"/><rect x="554" y="130" width="122" height="8"/><path d="M676 206 L720 180 L764 206Z"/></g>
+<g fill="var(--win)">
+<rect x="315" y="176" width="14" height="18"/><rect x="342" y="176" width="14" height="18"/><rect x="315" y="210" width="14" height="18"/><rect x="342" y="244" width="14" height="18"/><rect x="315" y="278" width="14" height="18"/><rect x="342" y="278" width="14" height="18"/>
+<rect x="412" y="212" width="12" height="16"/><rect x="412" y="246" width="12" height="16"/><rect x="434" y="246" width="12" height="16"/><rect x="434" y="280" width="12" height="16"/>
+<rect x="575" y="152" width="16" height="20"/><rect x="631" y="152" width="12" height="20"/><rect x="575" y="192" width="16" height="20"/><rect x="603" y="192" width="16" height="20"/><rect x="603" y="232" width="16" height="20"/><rect x="631" y="232" width="12" height="20"/><rect x="575" y="272" width="16" height="20"/><rect x="603" y="272" width="16" height="20"/>
+<rect x="695" y="224" width="14" height="18"/><rect x="722" y="262" width="14" height="18"/>
+</g>
+<rect y="336" width="800" height="10" fill="var(--walk)"/>
+<g fill="var(--tree)"><rect x="226" y="272" width="8" height="66" fill="#4f3a2a"/><circle cx="230" cy="250" r="38"/><circle cx="208" cy="274" r="26"/><circle cx="254" cy="272" r="28"/><rect x="516" y="278" width="7" height="60" fill="#4f3a2a"/><circle cx="520" cy="262" r="30"/><circle cx="502" cy="282" r="20"/></g>
+<g><rect x="476" y="232" width="4" height="106" fill="#3b3d42"/><circle cx="478" cy="230" r="7" fill="var(--lamp)"/><circle class="lg" cx="478" cy="230" r="44" fill="url(#glow)"/><rect x="278" y="238" width="4" height="100" fill="#3b3d42"/><circle cx="280" cy="236" r="7" fill="var(--lamp)"/><circle class="lg" cx="280" cy="236" r="44" fill="url(#glow)"/></g>
+<rect x="-200" y="346" width="1200" height="84" fill="var(--road)"/>
+<g fill="#ece8dc" opacity=".65"><rect x="20" y="386" width="60" height="4" rx="2"/><rect x="140" y="386" width="60" height="4" rx="2"/><rect x="260" y="386" width="60" height="4" rx="2"/><rect x="380" y="386" width="60" height="4" rx="2"/><rect x="500" y="386" width="60" height="4" rx="2"/><rect x="620" y="386" width="60" height="4" rx="2"/><rect x="740" y="386" width="60" height="4" rx="2"/></g>
+<rect x="-200" y="430" width="1200" height="270" fill="var(--gr)"/>
+</g>
+<g id="bike" transform="translate(470 396)">
+<ellipse cx="42" cy="32" rx="70" ry="6" fill="#000" opacity=".25"/>
+<g fill="none" stroke="#1d1e22" stroke-width="5"><circle cx="0" cy="0" r="30"/><circle cx="84" cy="0" r="30"/></g>
+<g fill="none" stroke="#c8c9cc" stroke-width="1.2"><path d="M0-30V30M-30 0H30M84-30V30M54 0H114"/></g>
+<path d="M0 0 L34 0 L56-40 L22-40 Z M34 0 L18-52 M56-40 L84 0 M56-40 L52-56 L64-58" fill="none" stroke="#e0301e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M18-56 L44-96 L60-62" fill="none" stroke="#1d1e22" stroke-width="10" stroke-linecap="round"/>
+<path d="M44-96 L20-60 L34 0" fill="none" stroke="#2a3f6b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44-96 L58-120" stroke="#e0301e" stroke-width="20" stroke-linecap="round"/>
+<path d="M54-112 L64-60" stroke="#e2b48c" stroke-width="6" stroke-linecap="round"/>
+<circle cx="66" cy="-136" r="12" fill="#e2b48c"/><path d="M52-140 a15 13 0 0 1 30-2 z" fill="#f2f2f2"/>
+</g>
+<g id="flower" transform="translate(130 0)">
+<path d="M20 520 C 10 420 30 360 22 270" fill="none" stroke="#3a7229" stroke-width="9"/>
+<path d="M18 420 C -40 400 -60 360 -70 340 C -30 350 0 370 18 410Z" fill="#4a8a31"/>
+<path d="M24 380 C 80 360 100 330 108 304 C 70 316 40 340 24 372Z" fill="#5aa13c"/>
+<g transform="translate(22 250)">
+<g fill="url(#petal)"><ellipse rx="11" ry="36" cy="-40"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(30)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(60)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(90)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(120)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(150)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(180)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(210)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(240)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(270)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(300)"/><ellipse rx="11" ry="36" cy="-40" transform="rotate(330)"/></g>
+<circle r="30" fill="#5b3418"/><circle r="20" fill="#3e220f"/>
+</g>
+</g>
+</g>
+<rect id="wbo" width="800" height="500" fill="#ff9a40" opacity="0"/>
+<rect id="noise" width="800" height="500" filter="url(#fNo)" opacity="0" style="mix-blend-mode:overlay"/>
+</svg>
+</div>
+<div class="status" id="status"><b id="sH">Just right</b><span id="sB"></span></div>
+</div>
+<div class="ctrls">
+<div class="grp"><h3>Time of day</h3><div class="chips" id="times"></div></div>
+<div class="grp"><h3>Light</h3>
+<div class="rl"><label for="rA">Aperture</label><output id="oA"></output></div><input type="range" id="rA" min="0" max="8" step="1"><div class="ends"><span>Blurry background</span><span>All sharp</span></div>
+<div class="rl"><label for="rT">Shutter speed</label><output id="oT"></output></div><input type="range" id="rT" min="0" max="12" step="1"><div class="ends"><span>Frozen</span><span>Streaky</span></div>
+<div class="rl"><label for="rI">ISO</label><output id="oI"></output></div><input type="range" id="rI" min="0" max="7" step="1"><div class="ends"><span>Clean</span><span>Grainy</span></div>
+<div class="act"><button type="button" class="pri" id="autoE">Fix it for me</button></div></div>
+<details class="grp more"><summary>More settings</summary>
+<p class="hint">Optional. Focus, zoom and colour.</p>
+<h3>Focus on</h3><div class="two" id="focus"><button type="button" data-k="flower">Flower</button><button type="button" data-k="bike">Cyclist</button></div>
+<div class="rl"><label for="rZ">Zoom</label><output id="oZ"></output></div><input type="range" id="rZ" min="0" max="4" step="1"><div class="ends"><span>Wide</span><span>Close up</span></div>
+<div class="rl"><label for="rK">Colour</label><output id="oK"></output></div><input type="range" id="rK" min="2500" max="10000" step="100"><div class="ends"><span>Cooler</span><span>Warmer</span></div>
+<div class="act"><button type="button" id="autoW">Auto colour</button><button type="button" id="reset">Reset everything</button></div>
+</details>
+</div>
+</div>
+</div></section>
+<section style="background:#33375a;color:#f2f1f8;padding-block:clamp(48px,7vw,88px)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between"><div><h2 style="font-size:clamp(30px,4vw,46px)">Ready for more?</h2><p style="color:#c9cae0;margin:10px 0 0;font-size:18px;max-width:46ch">What to set for real situations, composition, phone tricks, fixing mistakes and a photo game.</p></div><a href="#more" style="background:#f2f1f8;color:#33375a;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px">Keep learning</a><a href="#devices" style="color:#f2f1f8;border:1px solid #8a8db8;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:999px">Master your phone</a></div></section>
+</div>
+<div id="p2" hidden>
+<style>
+.p2h{background:#33375a;color:#f2f1f8;padding-top:clamp(110px,14vw,160px);padding-bottom:clamp(40px,6vw,72px)}
+.p2h h1{font-size:clamp(40px,6vw,72px)}
+.p2h p{color:#c9cae0;font-size:clamp(18px,2vw,21px);max-width:48ch;margin:14px 0 26px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{flex:none;color:#f2f1f8;text-decoration:none;border:1px solid #5a5e86;border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px}
+.jump a:hover{background:#ffffff14}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sec:nth-of-type(even){background:var(--soft)}
+.sec h2{font-size:clamp(32px,4.4vw,50px)}
+.sec .lead{color:var(--mute);font-size:18px;max-width:56ch;margin:12px 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sec:nth-of-type(odd) .card{background:var(--soft);border-color:transparent}
+.card svg{display:block;width:100%;height:auto}
+.card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.set{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)!important}
+.card button{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.two-col{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.two-col{grid-template-columns:minmax(0,1fr)}}
+.ba{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 24px 48px -30px #0007}
+.ba svg{display:block;width:100%;height:auto}
+.ba .after{position:absolute;inset:0}
+.ba .lab{position:absolute;top:12px;background:#000a;color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.ba .div{position:absolute;top:0;bottom:0;width:3px;background:#fff;margin-left:-1.5px;pointer-events:none}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tips li{background:var(--bg);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.tips b{display:block;font-size:18px;margin-bottom:2px}
+.tips span{color:var(--mute)}
+.dial{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.dial button{width:76px;height:76px;border-radius:50%;padding:0;font-size:19px;font-weight:800;background:var(--bg)}
+.dial button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.mode{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px}
+.mode h3{font-size:26px;margin-bottom:12px}
+.mode dl{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px 14px}
+.mode dt{color:var(--mute);font-weight:600}.mode dd{margin:0}
+@media(max-width:500px){.mode dl{grid-template-columns:minmax(0,1fr)}.mode dd{margin-bottom:8px}}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.game{grid-template-columns:minmax(0,1fr)}}
+.game figure{margin:0}.game figcaption{font-weight:800;margin-bottom:6px}
+.game .pic{border-radius:14px;overflow:hidden;line-height:0}
+.gctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:700px){.gctl{grid-template-columns:minmax(0,1fr)}}
+.gctl label{display:flex;justify-content:space-between;font-weight:600}
+.gctl output{font-weight:800;font-variant-numeric:tabular-nums}
+.p2 input[type=range]::-webkit-slider-runnable-track{background:var(--line)}
+.p2 input[type=range]::-moz-range-track{background:var(--line)}
+.p2 input[type=range]::-webkit-slider-thumb{background:var(--bg)}
+.p2 input[type=range]::-moz-range-thumb{background:var(--bg)}
+.gres{margin-top:16px;background:var(--bg);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.gres b{font-size:20px}
+.stars{color:var(--acc);font-size:24px;letter-spacing:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btns .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.face svg{display:block;width:100%;height:auto;border-radius:20px}
+.lbtn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+@media(max-width:500px){.lbtn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lbtn button[aria-pressed=true],.dial button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sheet{background:var(--bg);border:2px solid var(--ink);border-radius:20px;padding:clamp(20px,3vw,34px);max-width:820px}
+.sheet h3{font-size:26px;margin-bottom:14px}
+.sheet dl{margin:0;display:grid;grid-template-columns:10em minmax(0,1fr);gap:10px 18px}
+.sheet dt{font-weight:800}.sheet dd{margin:0;color:var(--mute)}
+@media(max-width:560px){.sheet dl{grid-template-columns:minmax(0,1fr)}.sheet dd{margin-bottom:8px}}
+#copied{color:var(--ok);font-weight:600;align-self:center}
+</style>
+<section class="p2h"><div class="wrap"><h1>Keep learning</h1><p>You know the dials. Now the practical stuff: what to set for real situations, how to frame a shot, and how to fix the photos that go wrong.</p>
+<nav class="jump scroll" aria-label="Sections"><a href="#cheats">What to set</a><a href="#composition">Composition</a><a href="#devices">On your phone</a><a href="#modes">Camera modes</a><a href="#mistakes">Fix mistakes</a><a href="#recreate">Photo game</a><a href="#light-angles">Light on faces</a><a href="#cheat-sheet">Cheat sheet</a></nav></div></section>
+
+<section class="sec p2" id="cheats"><div class="wrap">
+<h2>What should I set for…</h2><p class="lead">Starting points for everyday situations. Tap "Try it" to load the settings into the camera on the first page.</p>
+<div class="cards" id="presets"></div>
+</div></section>
+
+<section class="sec p2" id="composition"><div class="wrap">
+<div class="two-col">
+<div>
+<div class="ba" id="ba">
+<svg viewBox="0 0 600 400" aria-label="Before: lighthouse centred with horizon across the middle"><use href="#seascape"/><use href="#tower" transform="translate(300 214)"/></svg>
+<div class="after" id="after"><svg viewBox="0 0 600 400" aria-label="After: lighthouse on the right third with horizon low"><use href="#seascape2"/><use href="#tower" transform="translate(400 281)"/><g stroke="#fff" stroke-opacity=".55" stroke-width="1.5"><path d="M200 0V400M400 0V400M0 133.3H600M0 266.7H600"/></g></svg></div>
+<span class="lab" style="left:12px">Before</span><span class="lab" style="right:12px">After</span><span class="div" id="badiv" style="left:50%"></span>
+</div>
+<label for="rBA" style="display:block;font-weight:600;margin-top:10px">Slide to compare</label>
+<input type="range" id="rBA" min="0" max="100" value="50">
+</div>
+<div><h2>Where to put things</h2><p class="lead">The same lighthouse, moved a little. The "after" feels calmer and more interesting because nothing sits dead centre.</p></div>
+</div>
+<div class="cards" style="margin-top:28px">
+<div class="card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#dfe9f2"/><g stroke="#7f93a8" stroke-width="2"><path d="M100 0V160M200 0V160M0 53H300M0 107H300"/></g><circle cx="200" cy="53" r="12" fill="#e0301e"/></svg><div class="in"><h3>Rule of thirds</h3><p>Picture a noughts-and-crosses grid. Put your subject where two lines cross.</p></div></div>
+<div class="card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#f1e6d6"/><path d="M40 160 L150 60 L260 160Z" fill="#c9b79c"/><path d="M150 60 L150 160" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/><circle cx="150" cy="56" r="10" fill="#e0301e"/></svg><div class="in"><h3>Leading lines</h3><p>Roads, rails and fences pull the eye. Let them point at your subject.</p></div></div>
+<div class="card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#3d4a5c"/><path d="M90 160 V70 a60 60 0 0 1 120 0 V160Z" fill="#cfe3f0"/><circle cx="150" cy="112" r="14" fill="#e0301e"/></svg><div class="in"><h3>Frame within a frame</h3><p>Shoot through a doorway, window or branches to wrap your subject.</p></div></div>
+<div class="card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#e4efe2"/><circle cx="80" cy="90" r="16" fill="#e0301e"/><path d="M110 90 H230" stroke="#7aa07a" stroke-width="4" stroke-dasharray="8 8"/><path d="M226 80 L244 90 L226 100" fill="none" stroke="#7aa07a" stroke-width="4"/></svg><div class="in"><h3>Room to move</h3><p>Leave space in front of anything moving or looking, so it has somewhere to go.</p></div></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cskyS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f8f"/><stop offset=".6" stop-color="#e98f6b"/><stop offset="1" stop-color="#fcd9a4"/></linearGradient>
+<linearGradient id="cseaS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6f88"/><stop offset="1" stop-color="#142f40"/></linearGradient>
+<symbol id="seascape" viewBox="0 0 600 400"><rect width="600" height="400" fill="url(#cskyS)"/><circle cx="300" cy="150" r="26" fill="#fff4d8"/><rect y="200" width="600" height="200" fill="url(#cseaS)"/></symbol>
+<symbol id="seascape2" viewBox="0 0 600 400"><rect width="600" height="400" fill="url(#cskyS)"/><circle cx="150" cy="190" r="26" fill="#fff4d8"/><rect y="267" width="600" height="133" fill="url(#cseaS)"/></symbol>
+<g id="tower"><path d="M-80 0 C-56 -26 56 -30 90 0 Z" fill="#2f2a2a"/><path d="M-15 -14 L-9 -124 L9 -124 L15 -14Z" fill="#f4f1ea"/><path d="M-14 -40 L14 -40 L13 -60 L-13 -60Z M-11 -84 L11 -84 L10 -104 L-10 -104Z" fill="#e0301e"/><rect x="-12" y="-140" width="24" height="16" fill="#ffe58a"/><path d="M-14 -140 L0 -158 L14 -140Z" fill="#2a2a2a"/></g>
+</defs></svg>
+</div></section>
+
+
+<section class="sec p2" id="modes"><div class="wrap">
+<h2>The letters on the dial</h2><p class="lead">Most cameras have a mode dial. Each letter decides who's in charge: you or the camera. Tap one.</p>
+<div class="dial" id="dial"></div>
+<div class="mode" id="mode"></div>
+</div></section>
+
+<section class="sec p2" id="mistakes"><div class="wrap">
+<h2>Why does my photo look like this?</h2><p class="lead">The four most common problems, what causes them, and the quick fix.</p>
+<div class="cards" id="miss"></div>
+</div></section>
+
+<section class="sec p2" id="recreate"><div class="wrap">
+<h2>Recreate this photo</h2><p class="lead">A game. Look at the target, then move your sliders until your photo matches. Watch the background, the cyclist and the grain.</p>
+<div class="game"><figure><figcaption>Target</figcaption><div class="pic" id="gT"></div></figure><figure><figcaption>Your photo</figcaption><div class="pic" id="gY"></div></figure></div>
+<div class="gctl"><div><label for="gA">Aperture <output id="goA"></output></label><input type="range" id="gA" min="0" max="8" step="1"></div><div><label for="gS">Shutter <output id="goS"></output></label><input type="range" id="gS" min="0" max="12" step="1"></div><div><label for="gI">ISO <output id="goI"></output></label><input type="range" id="gI" min="0" max="7" step="1"></div></div>
+<div class="gres" id="gres" aria-live="polite"></div>
+<div class="btns"><button type="button" class="pri" id="gCheck">Check my photo</button><button type="button" id="gNew">New target</button></div>
+</div></section>
+
+<section class="sec p2" id="light-angles"><div class="wrap two-col">
+<div class="face"><svg viewBox="0 0 400 320" aria-label="A face lit from different directions"><defs><linearGradient id="sideL" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".6"/></linearGradient><clipPath id="hd"><ellipse cx="200" cy="150" rx="74" ry="92"/><path d="M110 330 C110 260 150 240 200 240 S290 260 290 330Z"/></clipPath></defs><rect id="fbg" width="400" height="320" fill="#d7dde6"/><circle id="lite" cx="200" cy="30" r="20" fill="#ffd34d"/><path d="M110 330 C110 260 150 240 200 240 S290 260 290 330Z" fill="#3a5f8a"/><rect x="182" y="220" width="36" height="30" fill="#d9a07a"/><ellipse cx="200" cy="150" rx="74" ry="92" fill="#e6b08a"/><path d="M126 140 C126 70 180 50 210 58 C250 66 276 96 274 140 C262 110 230 96 200 96 C170 96 140 110 126 140Z" fill="#3a2a22"/><ellipse cx="172" cy="156" rx="7" ry="5" fill="#2a1d18"/><ellipse cx="228" cy="156" rx="7" ry="5" fill="#2a1d18"/><path d="M200 162 Q194 186 200 190" fill="none" stroke="#b97f5d" stroke-width="3"/><path d="M182 206 Q200 216 218 206" fill="none" stroke="#a8604a" stroke-width="4" stroke-linecap="round"/><g clip-path="url(#hd)"><rect id="shd" width="400" height="320" fill="url(#sideL)" opacity="0"/><rect id="dk" width="400" height="320" fill="#000" opacity="0"/></g><path id="rim" d="M126 120 C130 70 170 56 200 58 C240 58 272 84 274 150 C276 196 250 236 200 242" fill="none" stroke="#fff3c8" stroke-width="5" opacity="0"/><rect id="ovc" width="400" height="320" fill="#c9d4e2" opacity="0"/></svg></div>
+<div><h2>Where the light comes from</h2><p class="lead">The cheapest way to better photos: move yourself or your subject until the light hits nicely.</p>
+<div class="lbtn" id="lbtn"></div><p id="ltxt" style="font-size:18px;margin:0"></p></div>
+</div></section>
+
+<section class="sec p2" id="cheat-sheet"><div class="wrap">
+<h2>Your one-page cheat sheet</h2><p class="lead">Everything on this site in eight lines. Copy it into your notes for your next walk with the camera.</p>
+<div class="sheet" id="sheet"><h3>Learn the ART cheat sheet</h3><dl>
+<dt>Aperture</dt><dd>Small f-number = more light, blurry background. Big = all sharp.</dd>
+<dt>Shutter speed</dt><dd>Fast (1/500+) freezes. Slow (1/30 or less) blurs; use support.</dd>
+<dt>ISO</dt><dd>Lowest you can. Raise it only when it's dark; it adds grain.</dd>
+<dt>Exposure</dt><dd>Balance all three. Too pale? More light. Burnt? Less.</dd>
+<dt>Focus</dt><dd>Tap your subject. For people, focus on the eyes.</dd>
+<dt>Zoom</dt><dd>Wide shows the scene; zoomed in isolates one thing.</dd>
+<dt>White balance</dt><dd>Auto works. Fix it if skin looks orange or snow looks blue.</dd>
+<dt>Framing</dt><dd>Subject on a third, horizon on a third, room to move.</dd>
+</dl></div>
+<div class="btns"><button type="button" class="pri" id="copy">Copy cheat sheet</button><span id="copied"></span></div>
+</div></section>
+<section style="background:#2b2140;color:#f3eff9;padding-block:clamp(48px,7vw,88px)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between"><div><h2 style="font-size:clamp(30px,4vw,46px)">Now, your own device</h2><p style="color:#d2c9e3;margin:10px 0 0;font-size:18px;max-width:46ch">Where to tap on an iPhone, a Samsung Galaxy or a camera, for every skill you just learned.</p></div><a href="#devices" style="background:#f3eff9;color:#2b2140;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px">Master your device</a></div></section>
+</div>
+
+<div id="p3" hidden>
+<style>
+.dh{background:#2b2140;color:#f3eff9;padding-top:clamp(110px,14vw,160px);padding-bottom:clamp(36px,5vw,60px)}
+.dh h1{font-size:clamp(40px,6vw,72px)}
+.dh p{color:#d2c9e3;font-size:clamp(18px,2vw,21px);max-width:50ch;margin:14px 0 0}
+.dh small{display:block;color:#a99cc2;font-size:14px;margin-top:14px}
+.dbar{position:sticky;top:64px;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.dbar .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.dbar b{font-size:15px;color:var(--mute);font-weight:600}
+.dseg{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.dseg button{border:0;background:transparent;min-height:42px;padding:0 16px;font-size:15px}
+.dseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:480px){.dbar b{display:none}.dseg{width:100%}.dseg button{flex:1;padding:0 6px}}
+.task{padding-block:clamp(40px,6vw,80px)}
+.task:nth-of-type(even){background:var(--soft)}
+.task .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.task .wrap{grid-template-columns:minmax(0,1fr)}}
+.mock{display:flex;justify-content:center}
+.mock svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px #0003)}
+.mock svg.ph{max-width:270px}.mock svg.cm{max-width:480px}
+@media(max-width:820px){.mock svg.ph{max-width:230px}}
+.mock text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.task .kick{color:var(--acc);font-weight:600;margin-bottom:8px}
+.task h2{font-size:clamp(30px,4vw,46px)}
+.task .why{color:var(--mute);margin:10px 0 20px;font-size:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.steps i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+.steps i.o{background:var(--line);color:var(--ink)}
+.task .more{margin-top:18px;font-size:15px}
+.task .more a{color:var(--acc);font-weight:600}
+</style>
+<section class="dh"><div class="wrap"><h1>Master the camera you have</h1><p>Same photography, different buttons. Pick your device and see exactly where to tap for each skill.</p><small>Phone steps match iPhone on iOS 26 and 27, and Samsung Galaxy on One UI 8.5 and later. Older versions may look a little different. Screens are simplified drawings.</small></div></section>
+<div class="dbar"><div class="wrap"><b>I'm using</b><div class="dseg" id="dsel"><button type="button" data-k="ip">iPhone</button><button type="button" data-k="ss">Samsung Galaxy</button><button type="button" data-k="cm">Camera</button></div></div></div>
+<div id="tasks"></div>
+</div>
+
+<style>
+html body button.term.term{all:unset;display:inline;color:inherit;font:inherit;background:none;border:0;padding:0;margin:0;min-height:0;border-radius:0;cursor:pointer;border-bottom:2px dotted currentColor;border-bottom-color:color-mix(in srgb,currentColor 55%,transparent)}
+html body button.term.term:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:2px}
+#gpop{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 50px 16px 18px;box-shadow:0 20px 40px -10px #0008}
+#gpop b{display:block;font-size:18px}
+#gpop button{position:absolute;top:8px;right:8px;min-height:40px;width:40px;padding:0;border:0;background:transparent;color:var(--bg);font-size:22px}
+</style>
+<div id="gpop" role="dialog" aria-live="polite" hidden><b id="gpT"></b><span id="gpD"></span><button type="button" id="gpX" aria-label="Close">×</button></div>
+
+<footer><div class="wrap fw"><span class="by">Learn the <b>ART</b> · by Advait Tare</span><span>Light levels and colours are typical values, simplified for learning.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* parallax hero */
+const lys=[...document.querySelectorAll('#hero [data-sp]')];
+let tick=false;
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,vh=innerHeight;
+  if(!reduce&&y<vh*1.3)for(const l of lys)l.style.transform=`translate3d(0,${(y*+l.dataset.sp).toFixed(1)}px,0)`;
+  const ht=document.querySelector('.ht');ht.style.opacity=clamp(1-y/(vh*.55),0,1);
+  feats();})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* scroll-driven illustrations */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const x=hex(a),y=hex(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'};
+const TD=[['Dawn','#6d7fb8','#f7c1b0'],['Day','#3d8ad8','#cfeaff'],['Golden hour','#d9683d','#ffd99a'],['Evening','#7a5ea8','#f2a68a'],['Dusk','#1d2b5c','#6a7fb8'],['Night','#070c22','#28326a']];
+const tr2=$('tr2'),L2=tr2.getTotalLength();
+const F={
+ f1:p=>{$('a1').style.background=mix('#fff3c4','#1d2238',p);$('pu1').setAttribute('r',(14+38*p).toFixed(1));$('sun1').style.opacity=1-p;
+   const t=$('t1');t.setAttribute('fill',p>.5?'#f2f1ed':'#2b2b33');t.textContent=p<.33?'Bright sun · f/16 · small opening':p<.66?'Shade · f/5.6 · medium':'Dark room · f/1.8 · wide open'},
+ f2:p=>{const l=Math.max(0.5,p*L2);tr2.setAttribute('stroke-dasharray',`${l} ${L2}`);const q=tr2.getPointAtLength(l);$('sp2').setAttribute('cx',q.x);$('sp2').setAttribute('cy',q.y);
+   const s=['1/1000','1/250','1/60','1/15','1/4','1/2'][Math.min(5,Math.floor(p*6))];$('t2').textContent=`Open for ${s} s`},
+ f3:p=>{$('dk3').setAttribute('opacity',(0.78*(1-p)).toFixed(2));$('hz3').setAttribute('opacity',(p*.75).toFixed(2));const x=174+72*p;$('kb3').setAttribute('cx',x);$('fl3').setAttribute('d',`M174 246 H${x}`);
+   $('t3').textContent=p<.33?'ISO 100 · dark but clean':p<.66?'ISO 800 · brighter, a little fuzzy':'ISO 6400 · bright, very speckled'},
+ f4:p=>{const f=Math.min(1,p/.8);$('tb4').setAttribute('fill',mix('#f3e0b4','#d4943c',f));$('ts4').setAttribute('transform',`translate(0 ${p>=.8?0:70})`);$('lv4').setAttribute('y',p>=.8?196:222);
+   $('t4').textContent=p<.35?'Pale: too dark':p<.8?'Toasting...':'Golden: just right'},
+ f5:p=>{const f=clamp((p-.25)/.5,0,1);$('gR').setAttribute('stdDeviation',(7*(1-f)).toFixed(2));$('gF').setAttribute('stdDeviation',(9*f).toFixed(2));$('t5').textContent=f<.5?'Looking at: your finger':'Looking at: the room'},
+ f6:p=>{const s=1+1.9*p;$('zm6').setAttribute('transform',`translate(204 150) scale(${s.toFixed(3)}) translate(-204 -150)`);$('t6').textContent=['24mm · wide view','50mm · normal view','85mm · closer','135mm · close up'][Math.min(3,Math.floor(p*4))]},
+ f7:p=>{const f=clamp((p-.2)/.6,0,1);$('sh7').setAttribute('fill',mix('#ffb067','#fbfbf8',f));$('t7').textContent=f<.5?'Candlelight makes white look orange':'White balance fixes it';$('cd7').style.opacity=1-f*.6},
+ f8:p=>{const x=p*5,i=Math.min(4,Math.floor(x)),t=x-i,a=TD[i],b=TD[i+1];$('g8a').setAttribute('stop-color',mix(a[1],b[1],t));$('g8b').setAttribute('stop-color',mix(a[2],b[2],t));
+   const ang=Math.PI*(1-clamp(p/.75,0,1));$('sn8').setAttribute('cx',200+150*Math.cos(ang));$('sn8').setAttribute('cy',230-150*Math.sin(ang));$('sn8').style.opacity=p>.78?0:1;$('t8').textContent=TD[Math.round(x)][0]}
+};
+const fe=Object.keys(F).map(k=>[$(k),F[k]]);
+function feats(){const vh=innerHeight;for(const[el,fn]of fe){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;const c=r.top+r.height/2;fn(clamp((vh*.95-c)/(vh*.6),0,1))}}
+
+/* playground */
+const A=[1.4,2,2.8,4,5.6,8,11,16,22];
+const T=[1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1];
+const I=[100,200,400,800,1600,3200,6400,12800];
+const Z=[24,35,50,85,135],ZS=[1,1.3,1.65,2.2,2.9];
+const TM={dawn:{n:'Dawn',ev:10,k:4500},day:{n:'Day',ev:15,k:5500},golden:{n:'Golden hour',ev:12,k:3500},evening:{n:'Evening',ev:10,k:4000},dusk:{n:'Dusk',ev:7,k:9000},night:{n:'Night',ev:4,k:3000}};
+const D={tm:'day',a:4,t:4,i:0,f:'flower',z:0,k:5500,wa:true};
+const st={...D};
+const fT=t=>t>=1?t+' s':'1/'+Math.round(1/t);
+$('times').innerHTML=Object.entries(TM).map(([k,v])=>`<button type="button" data-k="${k}">${v.n}</button>`).join('');
+const ex=(a=st.a,t=st.t,i=st.i)=>TM[st.tm].ev-(Math.log2(A[a]**2/T[t])-Math.log2(I[i]/100));
+
+function play(){
+  if(st.wa)st.k=TM[st.tm].k;
+  const N=A[st.a],t=T[st.t],iso=I[st.i],e=ex(),s=ZS[st.z];
+  $('rA').value=st.a;$('rT').value=st.t;$('rI').value=st.i;$('rZ').value=st.z;$('rK').value=st.k;
+  $('oA').textContent='f/'+N;$('oT').textContent=fT(t);$('oI').textContent=iso;$('oZ').textContent=Z[st.z]+'mm';$('oK').textContent=st.wa?'Auto':st.k+' K';
+  for(const b of $('times').children)b.setAttribute('aria-pressed',b.dataset.k===st.tm);
+  for(const b of $('focus').children)b.setAttribute('aria-pressed',b.dataset.k===st.f);
+  const sc=$('scene');sc.dataset.s=st.tm;
+  const dof=Math.max(0,(16/N-0.8)*(0.55+0.45*s));
+  const bgB=st.f==='flower'?dof:dof*0.45, flB=st.f==='flower'?0:dof*1.1, bkB=st.f==='flower'?dof*0.45:0;
+  const mo=Math.max(0,Math.min(60,600*t*s)-0.6);
+  $('gBg').setAttribute('stdDeviation',bgB.toFixed(2));$('bg').setAttribute('filter',bgB>0.05?'url(#fBg)':'none');
+  $('gFl').setAttribute('stdDeviation',flB.toFixed(2));$('flower').setAttribute('filter',flB>0.05?'url(#fFl)':'none');
+  $('gMo').setAttribute('stdDeviation',`${(mo+bkB).toFixed(2)} ${bkB.toFixed(2)}`);$('bike').setAttribute('filter',(mo+bkB)>0.05?'url(#fMo)':'none');
+  $('world').setAttribute('transform',`translate(470 330) scale(${s}) translate(-470 -330)`);
+  $('noise').setAttribute('opacity',(Math.log2(iso/100)/7*0.6).toFixed(2));
+  const w=Math.log2(st.k/TM[st.tm].k),warm=w>0,op=Math.min(0.45,Math.abs(w)*0.7);
+  $('wbo').setAttribute('fill',warm?'#ff9a40':'#4a8cff');$('wbo').setAttribute('opacity',op.toFixed(3));
+  const b=Math.min(4,Math.max(0.07,2**(e*0.6)));sc.style.filter=`brightness(${b.toFixed(3)})${e>1?' contrast(1.15)':''}`;
+  const ae=Math.abs(e),good=ae<=0.5;
+  $('status').className='status'+(good?' ok':'');
+  if(good){
+    const bits=[bgB>3?'the background is soft':'everything is sharp',mo>=6?'the cyclist streaks past':'the cyclist is frozen'];
+    if(iso>1600)bits.push('there is some grain');
+    $('sH').textContent='Just right';$('sB').textContent=bits.join(', ').replace(/^./,c=>c.toUpperCase())+'.';
+  }else if(e>0){$('sH').textContent='Too bright';$('sB').textContent='Try a bigger f-number, a faster shutter or a lower ISO.'}
+  else{$('sH').textContent='Too dark';$('sB').textContent='Try a smaller f-number, a slower shutter or a higher ISO.'}
+}
+function autoE(){let best=[1e9,st.t,st.i];
+  for(const hand of[true,false]){for(let i=0;i<I.length;i++)for(let t=0;t<T.length;t++){if(hand&&T[t]>1/60)continue;const c=Math.abs(ex(st.a,t,i))+i*0.12;if(c<best[0])best=[c,t,i]}if(best[0]<0.6+best[2]*0.12)break}
+  st.t=best[1];st.i=best[2];play()}
+$('times').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.tm=b.dataset.k;play()}});
+$('focus').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.f=b.dataset.k;play()}});
+for(const[id,k]of[['rA','a'],['rT','t'],['rI','i'],['rZ','z'],['rK','k']])$(id).addEventListener('input',e=>{st[k]=+e.target.value;if(k==='k')st.wa=false;play()});
+$('autoE').onclick=autoE;
+$('autoW').onclick=()=>{st.wa=true;play()};
+$('reset').onclick=()=>{Object.assign(st,D);play()};
+/* page 2 */
+const P2=['more','cheats','composition','modes','mistakes','recreate','light-angles','cheat-sheet'];
+function route(){const h=location.hash.slice(1),pg=P2.includes(h)?'2':(h==='devices'||h.startsWith('d-'))?'3':'1';$('p1').hidden=pg!=='1';$('p2').hidden=pg!=='2';$('p3').hidden=pg!=='3';$('gpop').hidden=true;
+  for(const a of document.querySelectorAll('[data-nav]'))a.setAttribute('aria-current',a.dataset.nav===pg?'page':'false');
+  const el=h&&!['more','top','devices'].includes(h)&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0);onScroll()}
+addEventListener('hashchange',route);
+const goTo=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+
+const PR=[
+ {n:'Portraits',s:'f/2 · 1/1000 · ISO 100',tip:'Focus on the eyes. Zoom in a little to flatter faces.',p:{tm:'golden',a:1,t:2,i:0,f:'flower',z:3},c:['#e98f6b','#fcd9a4'],g:'<circle cx="150" cy="70" r="26" fill="#3a2a22"/><path d="M104 140 C104 104 126 96 150 96 S196 104 196 140Z" fill="#3a2a22"/>'},
+ {n:'Sports, kids and pets',s:'f/4 · 1/2000 · ISO 100',tip:'Fast shutter first. Raise ISO if it gets too dark.',p:{tm:'day',a:3,t:1,i:0,f:'bike',z:4},c:['#3d8ad8','#cfeaff'],g:'<g fill="none" stroke="#1d1e22" stroke-width="5"><circle cx="118" cy="118" r="18"/><circle cx="182" cy="118" r="18"/><path d="M118 118 L146 118 L164 90 L136 90Z M164 90 L182 118"/></g>'},
+ {n:'Landscapes',s:'f/11 · 1/8 · ISO 100',tip:'Use a tripod or rest the camera; everything stays sharp.',p:{tm:'dawn',a:6,t:9,i:0,f:'flower',z:0},c:['#6d7fb8','#f7c1b0'],g:'<path d="M0 140 L80 70 L130 110 L190 50 L300 140Z" fill="#4a4e78"/>'},
+ {n:'Food and still life',s:'f/2.8 · 1/125 · ISO 100',tip:'Sit by a window. Side light makes food look delicious.',p:{tm:'evening',a:2,t:5,i:0,f:'flower',z:2},c:['#7a5ea8','#f2a68a'],g:'<ellipse cx="150" cy="112" rx="64" ry="18" fill="#f4efe6"/><path d="M96 104 a54 34 0 0 0 108 0Z" fill="#e0301e"/>'},
+ {n:'Night city',s:'f/1.4 · 1/60 · ISO 800',tip:'Open wide first, then raise ISO. Hold very still.',p:{tm:'night',a:0,t:6,i:3,f:'flower',z:1},c:['#070c22','#28326a'],g:'<g fill="#2a2d44"><rect x="70" y="60" width="50" height="80"/><rect x="130" y="40" width="60" height="100"/><rect x="200" y="74" width="40" height="66"/></g><g fill="#ffcf5a"><rect x="80" y="74" width="8" height="10"/><rect x="100" y="96" width="8" height="10"/><rect x="142" y="56" width="10" height="12"/><rect x="166" y="86" width="10" height="12"/><rect x="210" y="90" width="8" height="10"/></g>'},
+ {n:'Light trails and water',s:'f/11 · 1 s · ISO 100',tip:'Tripod essential. Moving things turn silky; still things stay sharp.',p:{tm:'dusk',a:6,t:12,i:0,f:'bike',z:0},c:['#1d2b5c','#6a7fb8'],g:'<path d="M0 120 C80 100 160 130 300 96" stroke="#ff6b4a" stroke-width="5" fill="none"/><path d="M0 132 C90 116 170 140 300 112" stroke="#ffe08a" stroke-width="5" fill="none"/>'}
+];
+$('presets').innerHTML=PR.map((x,i)=>`<div class="card"><svg viewBox="0 0 300 160" aria-hidden="true"><defs><linearGradient id="pg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${x.c[0]}"/><stop offset="1" stop-color="${x.c[1]}"/></linearGradient></defs><rect width="300" height="160" fill="url(#pg${i})"/>${x.g}</svg><div class="in"><h3>${x.n}</h3><p class="set">${x.s}</p><p>${x.tip}</p><button type="button" data-i="${i}">Try it in the camera</button></div></div>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(st,PR[+b.dataset.i].p,{wa:true});play();goTo('play')});
+
+const rBA=$('rBA');rBA.addEventListener('input',()=>{$('after').style.clipPath=`inset(0 0 0 ${rBA.value}%)`;$('badiv').style.left=rBA.value+'%'});
+$('after').style.clipPath='inset(0 0 0 50%)';
+
+const MD={Auto:{t:'Auto',you:'Nothing. Just point and press.',cam:'Everything.',use:'Quick snaps, or when you\'re not sure.'},P:{t:'P · Program',you:'ISO, focus, and a nudge brighter or darker.',cam:'Aperture and shutter speed.',use:'Everyday shooting with a little more say.'},Av:{t:'A or Av · Aperture priority',you:'Aperture (background blur).',cam:'Shutter speed, to keep brightness right.',use:'Portraits and landscapes. The favourite of most photographers.'},Tv:{t:'S or Tv · Shutter priority',you:'Shutter speed (freeze or blur).',cam:'Aperture, to keep brightness right.',use:'Sports, kids, pets, waterfalls.'},M:{t:'M · Manual',you:'Aperture, shutter and ISO: all of it.',cam:'Nothing. It only shows the meter.',use:'Night, tricky light, and once you\'re confident.'}};
+let md='Av';
+function modes(){$('dial').innerHTML=Object.keys(MD).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===md}">${k}</button>`).join('');const m=MD[md];$('mode').innerHTML=`<h3>${m.t}</h3><dl><dt>You choose</dt><dd>${m.you}</dd><dt>Camera chooses</dt><dd>${m.cam}</dd><dt>Good for</dt><dd>${m.use}</dd></dl>`}
+$('dial').addEventListener('click',e=>{const b=e.target.closest('button');if(b){md=b.dataset.k;modes()}});modes();
+
+function mini(id,o){o={bg:0,mo:0,no:0,br:1,all:0,sky:0,tint:0,...o};
+  const dark=o.br<1?1-o.br:0,lite=o.br>1?Math.min(.8,(o.br-1)/3):0;
+  return `<svg viewBox="0 0 320 200" style="display:block;width:100%;height:auto" aria-hidden="true"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c95cf"/><stop offset="1" stop-color="#cfe6f7"/></linearGradient><filter id="${id}b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${o.bg}"/></filter><filter id="${id}m" x="-60%" y="-10%" width="220%" height="120%"><feGaussianBlur stdDeviation="${o.mo} 0"/></filter><filter id="${id}a" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${o.all}"/></filter><filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <g ${o.all?`filter="url(#${id}a)"`:''}><g ${o.bg>0.05?`filter="url(#${id}b)"`:''}><rect x="-20" y="-20" width="360" height="240" fill="url(#${id}s)"/><rect width="320" height="${o.sky?120:0}" fill="#fff" opacity="${o.sky}"/><path d="M0 110 C60 84 120 94 180 102 S280 86 320 96 V140 H0Z" fill="#8fb38a"/><rect x="110" y="62" width="40" height="76" fill="#e6d6bc"/><rect x="156" y="78" width="32" height="60" fill="#d9c4a2"/><rect x="226" y="54" width="46" height="84" fill="#e6d6bc"/><circle cx="80" cy="104" r="22" fill="#467d3f"/><rect x="77" y="112" width="5" height="26" fill="#5a4330"/><rect x="-20" y="136" width="360" height="34" fill="#707277"/><rect x="-20" y="170" width="360" height="50" fill="#5f9443"/></g>
+  <g transform="translate(150 156)" ${o.mo>0.05?`filter="url(#${id}m)"`:''}><g fill="none" stroke="#1d1e22" stroke-width="3"><circle r="12"/><circle cx="34" r="12"/></g><path d="M0 0 L14 0 L23-16 L9-16Z M14 0 L7-21 M23-16 L34 0" fill="none" stroke="#e0301e" stroke-width="3"/><path d="M7-22 L18-38 L24-25" stroke="#2a3f6b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18-38 L24-48" stroke="#e0301e" stroke-width="8" stroke-linecap="round"/><circle cx="27" cy="-55" r="5" fill="#e2b48c"/></g></g>
+  <rect width="320" height="200" fill="#ff8a30" opacity="${o.tint}"/><rect width="320" height="200" fill="#000" opacity="${dark.toFixed(2)}"/><rect width="320" height="200" fill="#fff" opacity="${lite.toFixed(2)}"/><rect width="320" height="200" filter="url(#${id}n)" opacity="${o.no}" style="mix-blend-mode:overlay"/></svg>`}
+
+const MS=[{n:'Blurry all over',o:{all:2.6},c:'The shutter was too slow to hold steady, so the camera shook.',f:'Use 1/125 or faster, or lean on something solid.'},
+ {n:'Too dark',o:{br:.3},c:'Not enough light reached the sensor: pale toast.',f:'Wider aperture, slower shutter or higher ISO. On a phone, drag the sun up.'},
+ {n:'White, empty sky',o:{sky:.9,br:1.2},c:'The camera brightened the ground so much the sky burnt out.',f:'Make it a little darker, or turn so the sun is behind you.'},
+ {n:'Everything looks orange',o:{tint:.35},c:'White balance didn\'t match warm indoor lamps.',f:'Set white balance to Auto or the light-bulb setting.'}];
+$('miss').innerHTML=MS.map((m,i)=>`<div class="card">${mini('ms'+i,m.o)}<div class="in"><h3>${m.n}</h3><p><b style="color:var(--ink)">Why:</b> ${m.c}</p><p><b style="color:var(--ink)">Fix:</b> ${m.f}</p></div></div>`).join('');
+
+const GT=[[1,2,0],[8,9,0],[4,5,0],[6,7,0],[3,2,2],[5,1,5],[2,3,0],[7,8,0]];
+const g={a:4,t:5,i:0,tg:0};
+const gev=(a,t,i)=>12-(Math.log2(A[a]**2/T[t])-Math.log2(I[i]/100));
+const gp=(a,t,i)=>({bg:Math.max(0,(16/A[a]-0.8))*0.55,mo:Math.max(0,Math.min(22,300*T[t])-0.3),no:+(Math.log2(I[i]/100)/7*0.6).toFixed(2),br:Math.min(4,Math.max(.07,2**(gev(a,t,i)*.6)))});
+function gDraw(){const[a,t,i]=GT[g.tg];$('gT').innerHTML=mini('gt',gp(a,t,i));$('gY').innerHTML=mini('gy',gp(g.a,g.t,g.i));
+  $('gA').value=g.a;$('gS').value=g.t;$('gI').value=g.i;$('goA').textContent='f/'+A[g.a];$('goS').textContent=fT(T[g.t]);$('goI').textContent=I[g.i]}
+function gCheck(){const[a,t,i]=GT[g.tg],out=[];let s=0;const e=gev(g.a,g.t,g.i);
+  if(Math.abs(g.a-a)<=1)s++;else out.push(g.a>a?'Your background is too sharp: try a smaller f-number.':'Your background is too blurry: try a bigger f-number.');
+  if(Math.abs(g.t-t)<=1)s++;else out.push(g.t>t?'Your cyclist is too blurry: use a faster shutter.':'Your cyclist is too frozen: use a slower shutter.');
+  if(Math.abs(g.i-i)<=1)s++;else out.push(g.i>i?'Too much grain: lower the ISO.':'Too clean: the target has more grain, raise the ISO.');
+  if(Math.abs(e)<=0.7)s++;else out.push(e>0?'Your photo is too bright.':'Your photo is too dark.');
+  $('gres').innerHTML=`<div class="stars" aria-label="${s} of 4">${'★'.repeat(s)}${'☆'.repeat(4-s)}</div><b>${s===4?'Perfect match!':s>=2?'Close. A couple of things to adjust:':'Keep going:'}</b>${out.length?'<ul style="margin:8px 0 0;padding-left:20px">'+out.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}`}
+for(const[id,k]of[['gA','a'],['gS','t'],['gI','i']])$(id).addEventListener('input',e=>{g[k]=+e.target.value;gDraw()});
+$('gCheck').onclick=gCheck;
+$('gNew').onclick=()=>{let n;do{n=Math.floor(Math.random()*GT.length)}while(n===g.tg);g.tg=n;g.a=4;g.t=5;g.i=0;$('gres').innerHTML='New target. Match it, then check.';gDraw()};
+$('gres').textContent='Move the sliders, then tap Check.';gDraw();
+
+const LT={front:{n:'Front',x:200,y:300,t:'Light behind you, on their face. Bright and clear, but a little flat.'},side:{n:'Side',x:30,y:150,t:'Light from one side. Half the face falls into shadow: moody and dramatic.'},back:{n:'Behind',x:300,y:60,t:'Light behind them. A glowing outline, but the face goes dark. Brighten the exposure.'},soft:{n:'Cloudy',x:-50,y:-50,t:'Overcast sky. Soft, even and flattering. The easiest light there is.'}};
+let lt='side';
+function light(){const L=LT[lt];$('lbtn').innerHTML=Object.entries(LT).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===lt}">${v.n}</button>`).join('');
+  $('lite').setAttribute('cx',L.x);$('lite').setAttribute('cy',L.y);$('shd').setAttribute('opacity',lt==='side'?1:0);$('dk').setAttribute('opacity',lt==='back'?.55:0);$('rim').setAttribute('opacity',lt==='back'?1:0);
+  $('ovc').setAttribute('opacity',lt==='soft'?.18:0);$('fbg').setAttribute('fill',lt==='back'?'#fde8b8':lt==='soft'?'#c3ccd8':'#d7dde6');$('ltxt').textContent=L.t}
+$('lbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lt=b.dataset.k;light()}});light();
+
+$('copy').onclick=async()=>{const txt='Learn the ART cheat sheet\n'+[...document.querySelectorAll('#sheet dt')].map(d=>`${d.textContent}: ${d.nextElementSibling.textContent}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy blocked here. Select the text above instead.'}};
+/* page 3: devices */
+let dev='ip';try{dev=localStorage.getItem('shutterlab-dev')||'ip'}catch(e){}
+const TK=[
+ {id:'focus',k:'Focus',h:'Focus on your subject',w:'Tell the device what matters, so it stays sharp.',l:'f5',ln:'Focus lesson'},
+ {id:'bright',k:'Brightness',h:'Make it brighter or darker',w:'Too pale or burnt? Nudge the exposure.',l:'f4',ln:'Exposure lesson'},
+ {id:'blur',k:'Background',h:'Blur the background',w:'The classic portrait look, from a wide aperture.',l:'f1',ln:'Aperture lesson'},
+ {id:'night',k:'Low light',h:'Shoot at night',w:'Let the device look longer, and hold still.',l:'f2',ln:'Shutter speed lesson'},
+ {id:'motion',k:'Motion',h:'Freeze or blur movement',w:'Sharp action, or a smooth streak.',l:'f2',ln:'Shutter speed lesson'},
+ {id:'control',k:'Full control',h:'Take full control',w:'Set everything yourself, like in the playground.',l:'play',ln:'Try it in the playground'}];
+const ST={
+ ip:{focus:[['Tap your subject on the screen. A yellow square shows where it\'s focusing.','sub'],['Press and hold on it until "AE/AF Lock" appears. Now focus stays put while you reframe.','lock']],
+  bright:[['Tap your subject.','sub'],['Without lifting, slide your finger up or down. The little sun moves and the photo gets brighter or darker.','sun'],['For a setting that sticks, tap the Photo button and choose Exposure.','mode']],
+  blur:[['Swipe the mode bar under the photo to Portrait.','mode'],['Stand a couple of metres back until the label at the top shows the effect is on.','lab'],['Changed your mind? In Photos, tap Edit and adjust the depth (the f-number) afterwards.',null]],
+  night:[['In dim light, the moon icon at the top turns yellow on its own and shows a number of seconds.','moon'],['Press the shutter and hold still until the countdown ends. Lean on something if you can.','shut'],['Tap the moon to choose a longer time when the phone is very steady.','moon']],
+  motion:[['For moving things, tap the moon to turn Night mode off. It makes movement blurry.','moon'],['Slide the shutter button to the left and hold to shoot a burst. Pick the sharpest one later.','slide'],['Want a silky streak instead? Shoot a Live Photo, then choose Long Exposure in the Photos app.',null]],
+  control:[['Tap the Photo button (or swipe up) to open its controls: Exposure, Timer, Styles and more.','mode'],['The built-in app has no full manual mode on most iPhones. The newest Pro models add extra Pro controls.','tray'],['For full control of shutter speed and ISO, try a camera app from the App Store with a manual mode.',null]]},
+ ss:{focus:[['Tap your subject. A circle shows where it\'s focusing.','sub'],['Touch and hold to lock focus and brightness ("AF/AE lock").','lock']],
+  bright:[['Tap your subject.','sub'],['Drag the sun slider that appears next to the circle.','sun']],
+  blur:[['Swipe the mode row to Portrait.','m0'],['Pick the Blur effect and drag the strength slider.','bar'],['Wait until it shows the effect is ready, then shoot.','lab']],
+  night:[['In Photo mode, tap the moon icon at the top and choose Auto or Max. (Older phones: More, then Night.)','moon'],['Press the shutter and hold still while it captures.','shut']],
+  motion:[['Swipe the shutter button down towards the edge and hold to shoot a burst.','shut'],['For a set shutter speed, open Pro mode (in the mode row or under More) and set S to 1/1000.','m2']],
+  control:[['Open Pro mode from the mode row, or tap More, then Pro.','m2'],['Set ISO, S (shutter speed), EV (brightness), focus and WB (white balance) yourself.','bar'],['Most Galaxy phones have a fixed aperture, so blur the background with Portrait mode instead.',null]]},
+ cm:{focus:[['Half-press the shutter button. A green box or a beep means it\'s focused.','shut'],['Move the focus point onto your subject with the joystick or arrow pad.','joy']],
+  bright:[['Find the +/− button (exposure compensation).','pm'],['Hold it and turn the dial: +1 for brighter, −1 for darker.','dial']],
+  blur:[['Turn the mode dial to A or Av.','md'],['Turn the dial to the smallest f-number, like f/1.8.','dial'],['Move closer to your subject, with the background far behind.','sub']],
+  night:[['Turn the mode dial to A/Av and pick the smallest f-number.','md'],['Raise ISO to 1600 or 3200. On a tripod, keep ISO low and let the shutter run longer.','iso'],['Turn on stabilisation, and on a tripod use the 2-second timer so pressing the button doesn\'t shake it.',null]],
+  motion:[['Turn the mode dial to S or Tv.','md'],['Turn the dial: 1/1000 freezes, 1/15 blurs.','dial'],['Set focus to continuous (AF-C or Servo) and switch on burst shooting.','af']],
+  control:[['Turn the mode dial to M.','md'],['One dial sets shutter speed, the other sets aperture. ISO has its own button.','dial'],['Watch the meter at the bottom of the screen and aim for 0.','meter']]}};
+const MK={ip:{sub:[130,275],lock:[64,86],sun:[168,262],mode:[112,425],lab:[60,86],moon:[200,37],shut:[130,472],slide:[84,472],tray:[130,345]},
+ ss:{sub:[130,275],lock:[68,86],sun:[166,275],moon:[204,37],shut:[130,474],lab:[78,86],bar:[130,372],m0:[42,428],m2:[168,428]},
+ cm:{shut:[440,24],joy:[408,178],pm:[396,100],dial:[458,100],md:[112,22],sub:[190,222],iso:[470,148],af:[470,224],meter:[214,288]}};
+
+function scene(st,id){const night=st==='night',blur=st==='blur',cyc=st==='motion';
+  return `<defs><linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#0d1636':'#86c0ec'}"/><stop offset="1" stop-color="${night?'#2c3a72':'#dff0fb'}"/></linearGradient><filter id="${id}b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur?6:0}"/></filter><filter id="${id}m" x="-40%" width="180%"><feGaussianBlur stdDeviation="${cyc?0:0} 0"/></filter></defs>
+  <g ${blur?`filter="url(#${id}b)"`:''}><rect width="300" height="300" fill="url(#${id}k)"/>${night?'<circle cx="250" cy="50" r="14" fill="#f4f1e2"/>':'<circle cx="250" cy="50" r="18" fill="#fff6d6"/>'}
+  <path d="M0 175 C80 145 160 155 300 150 V300 H0Z" fill="${night?'#1b2a3a':'#8fbf86'}"/>
+  <g fill="${night?'#2b2f4a':'#eadcc2'}"><rect x="196" y="96" width="44" height="96"/><rect x="244" y="120" width="40" height="72"/></g>
+  <g fill="${night?'#ffcf5a':'#9dbbd2'}"><rect x="206" y="108" width="8" height="10"/><rect x="222" y="108" width="8" height="10"/><rect x="206" y="132" width="8" height="10"/><rect x="254" y="132" width="8" height="10"/><rect x="268" y="152" width="8" height="10"/></g>
+  <circle cx="58" cy="150" r="34" fill="${night?'#132a1c':'#4c8a43'}"/><rect x="55" y="170" width="6" height="30" fill="#4f3a2a"/>
+  <rect y="230" width="300" height="70" fill="${night?'#1e2430':'#7a7c80'}"/></g>
+  ${cyc?`<g transform="translate(110 262)"><g fill="none" stroke="#1d1e22" stroke-width="5"><circle r="20"/><circle cx="58" r="20"/></g><path d="M0 0 L24 0 L40-28 L14-28Z M24 0 L12-36 M40-28 L58 0" fill="none" stroke="#e0301e" stroke-width="5"/><path d="M12-38 L30-66 L42-42" stroke="#2a3f6b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30-66 L40-82" stroke="#e0301e" stroke-width="14" stroke-linecap="round"/><circle cx="46" cy="-94" r="9" fill="#e2b48c"/></g>`
+  :`<path d="M100 300 C100 246 124 230 150 230 S200 246 200 300Z" fill="#3a5f8a"/><rect x="140" y="208" width="20" height="26" fill="#d9a07a"/><circle cx="150" cy="190" r="30" fill="#e3ad88"/><path d="M120 186 C120 152 140 146 154 148 C176 150 182 166 180 186 C172 168 160 164 150 164 C138 164 128 170 120 186Z" fill="#3a2a22"/>`}
+  ${night?'<rect width="300" height="300" fill="#000" opacity=".25"/>':''}`}
+
+const ring=(m,n)=>`<g><circle cx="${m[0]}" cy="${m[1]}" r="20" fill="none" stroke="#e0301e" stroke-width="3.5"/><circle cx="${m[0]+17}" cy="${m[1]-17}" r="11" fill="#e0301e"/><text x="${m[0]+17}" y="${m[1]-12.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${n}</text></g>`;
+const ico={moon:(x,y,c)=>`<path d="M${x+5} ${y+3.5}A7 7 0 0 1 ${x-3.5} ${y-5}a7 7 0 1 0 ${8.5} ${8.5}z" fill="${c}"/>`,flash:(x,y,c)=>`<path d="M${x+1} ${y-8}L${x-5} ${y+1}h5l-1 7 6-9h-5z" fill="${c}"/>`,dots:(x,y,c)=>[-4,4].flatMap(dx=>[-5,0,5].map(dy=>`<circle cx="${x+dx}" cy="${y+dy}" r="1.8" fill="${c}"/>`)).join(''),gear:(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="3 2"/><circle cx="${x}" cy="${y}" r="2" fill="${c}"/>`};
+
+function phone(d,t,uid){const s=ST[d][t],M=MK[d];let o='',ui='';
+  const sc=t==='night'?'night':t==='blur'?'blur':t==='motion'?'motion':'day';
+  if(d==='ip'){
+    const modeLab=t==='blur'?'Portrait':'Photo';
+    ui=`<rect x="160" y="24" width="80" height="26" rx="13" fill="#ffffff26"/>${ico.dots(176,37,'#fff')}${ico.moon(200,37,t==='night'?'#ffd34d':'#fff')}${ico.flash(224,37,'#fff')}${t==='night'?'<text x="186" y="66" font-size="11" fill="#ffd34d" font-weight="700">3s</text>':''}<circle cx="38" cy="37" r="13" fill="#ffffff26"/>
+    <rect x="66" y="410" width="128" height="30" rx="15" fill="#ffffff1f"/><rect x="${modeLab==='Portrait'?70:72}" y="413" width="${modeLab==='Portrait'?70:62}" height="24" rx="12" fill="#ffffff33"/><text x="${modeLab==='Portrait'?105:103}" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="${t==='blur'?'#ffd34d':'#fff'}">${modeLab}</text><text x="${modeLab==='Portrait'?165:162}" y="430" text-anchor="middle" font-size="13" fill="#ffffffaa">Video</text>
+    <circle cx="130" cy="472" r="31" fill="none" stroke="#fff" stroke-width="4"/><circle cx="130" cy="472" r="25" fill="#fff"/><rect x="34" y="456" width="32" height="32" rx="8" fill="#6a7a8a"/><circle cx="210" cy="472" r="17" fill="#ffffff26"/>`;
+    if(t==='focus'||t==='bright')o+=`<rect x="105" y="250" width="50" height="50" fill="none" stroke="#ffd34d" stroke-width="2.5"/>`;
+    if(t==='focus')o+=`<rect x="88" y="76" width="84" height="20" rx="4" fill="#ffd34d"/><text x="130" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#222">AE/AF LOCK</text>`;
+    if(t==='bright')o+=`<path d="M168 236V300" stroke="#ffd34d" stroke-width="2"/>${`<circle cx="168" cy="262" r="7" fill="#ffd34d"/>`}`;
+    if(t==='blur')o+=`<rect x="84" y="76" width="92" height="20" rx="4" fill="#ffd34d"/><text x="130" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#222">NATURAL LIGHT</text>`;
+    if(t==='motion')o+=`<path d="M100 472 H70 M78 464 L70 472 L78 480" stroke="#fff" stroke-width="3" fill="none"/><text x="130" y="477" text-anchor="middle" font-size="14" font-weight="800" fill="#222">12</text>`;
+    if(t==='control')o+=`<rect x="22" y="300" width="216" height="92" rx="22" fill="#2a2b31ee"/>`+['Flash','Live','Timer','Exposure','Styles','Aspect'].map((n,i)=>`<circle cx="${50+(i%3)*80}" cy="${322+Math.floor(i/3)*42}" r="11" fill="#ffffff2a"/><text x="${50+(i%3)*80}" y="${342+Math.floor(i/3)*42}" text-anchor="middle" font-size="10" fill="${n==='Exposure'?'#ffd34d':'#fff'}">${n}</text>`).join('');
+  }else{
+    const modes=t==='control'||t==='motion'?['PHOTO','VIDEO','PRO','MORE']:['PORTRAIT','PHOTO','VIDEO','MORE'],sel=t==='blur'?'PORTRAIT':t==='control'?'PRO':'PHOTO',mx=[42,98,160,214];
+    ui=`${ico.gear(36,37,'#fff')}${ico.flash(76,37,'#fff')}<rect x="104" y="31" width="20" height="13" rx="2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="160" cy="37" r="7" fill="none" stroke="#fff" stroke-width="2"/>${ico.moon(204,37,t==='night'?'#ffd34d':'#fff')}${t==='night'?'<text x="216" y="58" font-size="10" fill="#ffd34d" font-weight="700">MAX</text>':''}
+    ${t==='control'||t==='blur'?'':`<g font-size="11" font-weight="700" text-anchor="middle"><circle cx="100" cy="386" r="13" fill="#0006"/><text x="100" y="390" fill="#fff">.6</text><circle cx="130" cy="386" r="15" fill="#0008"/><text x="130" y="390" fill="#ffd34d">1x</text><circle cx="160" cy="386" r="13" fill="#0006"/><text x="160" y="390" fill="#fff">3</text></g>`}
+    ${modes.map((m,i)=>`<text x="${mx[i]}" y="432" text-anchor="middle" font-size="11.5" font-weight="${m===sel?800:600}" fill="${m===sel?'#fff':'#ffffff99'}">${m}</text>`).join('')}<circle cx="${mx[modes.indexOf(sel)]}" cy="442" r="2.5" fill="#fff"/>
+    <circle cx="130" cy="474" r="29" fill="#fff"/><circle cx="130" cy="474" r="33" fill="none" stroke="#ffffff55" stroke-width="2"/><circle cx="46" cy="474" r="16" fill="#6a7a8a"/><circle cx="214" cy="474" r="17" fill="#ffffff26"/>`;
+    if(t==='focus'||t==='bright')o+=`<circle cx="130" cy="275" r="26" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+    if(t==='focus')o+=`<rect x="90" y="76" width="80" height="20" rx="10" fill="#000a"/><text x="130" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffd34d">AF/AE lock</text>`;
+    if(t==='bright')o+=`<path d="M166 250V300" stroke="#fff" stroke-width="2"/><circle cx="166" cy="268" r="7" fill="#ffd34d"/>`;
+    if(t==='blur')o+=`<rect x="40" y="364" width="180" height="16" rx="8" fill="#0007"/><path d="M52 372H208" stroke="#ffffff66" stroke-width="3"/><path d="M52 372H150" stroke="#ffd34d" stroke-width="3"/><circle cx="150" cy="372" r="6" fill="#fff"/><rect x="100" y="76" width="60" height="20" rx="10" fill="#000a"/><text x="130" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffd34d">Ready</text>`;
+    if(t==='motion')o+=`<path d="M130 446 V430" stroke="#fff" stroke-width="0"/><path d="M130 510 V494 M122 502 L130 510 L138 502" stroke="#fff" stroke-width="3" fill="none"/>`;
+    if(t==='control')o+=`<rect x="20" y="354" width="220" height="38" rx="12" fill="#000a"/>`+['ISO','S','EV','FOCUS','WB'].map((n,i)=>`<text x="${44+i*43}" y="378" text-anchor="middle" font-size="11" font-weight="800" fill="${n==='S'?'#ffd34d':'#fff'}">${n}</text>`).join('');
+  }
+  const marks=s.map((x,i)=>x[1]?ring(M[x[1]],i+1):'').join('');
+  return `<svg class="ph" viewBox="0 0 260 520" role="img" aria-label="Simplified ${d==='ip'?'iPhone':'Samsung Galaxy'} camera screen with numbered steps"><rect x="4" y="4" width="252" height="512" rx="42" fill="#16171b"/><clipPath id="${uid}c"><rect x="14" y="14" width="232" height="492" rx="32"/></clipPath><g clip-path="url(#${uid}c)"><rect x="14" y="14" width="232" height="492" fill="#0b0b0d"/><svg x="14" y="60" width="232" height="340" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">${scene(sc,uid)}</svg>${ui}${o}</g>${marks}</svg>`}
+
+function camera(t,uid){const s=ST.cm[t],M=MK.cm;
+  const sc=t==='night'?'night':t==='blur'?'blur':t==='motion'?'motion':'day';
+  const md={blur:'A',night:'A',motion:'S',control:'M'}[t]||'P';
+  const info={focus:['1/250','f/5.6','ISO 100',0],bright:['1/125','f/5.6','ISO 100',1],blur:['1/2000','f/1.8','ISO 100',0],night:['1/30','f/1.8','ISO 3200',0],motion:['1/1000','f/4','ISO 400',0],control:['1/250','f/8','ISO 200',0]}[t];
+  let o='';
+  if(t==='focus')o+=`<rect x="172" y="200" width="36" height="36" fill="none" stroke="#5dff8a" stroke-width="2.5"/>`;
+  const marks=s.map((x,i)=>x[1]?ring(M[x[1]],i+1):'').join('');
+  return `<svg class="cm" viewBox="0 0 520 340" role="img" aria-label="Simplified back of a camera with numbered steps"><path d="M70 30 h80 v-22 a6 6 0 0 0 -6 -6 h-68 a6 6 0 0 0 -6 6z" fill="#2c2e34"/>${['M','A','S','P'].map((l,i)=>`<text x="${84+i*18}" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="${l===md?'#ffd34d':'#c9cad0'}">${l}</text>`).join('')}<rect x="420" y="14" width="40" height="16" rx="8" fill="#3a3c42"/>
+  <rect x="10" y="30" width="500" height="300" rx="34" fill="#23252b"/><rect x="10" y="30" width="500" height="20" rx="10" fill="#2c2e34"/>
+  <rect x="36" y="64" width="312" height="244" rx="10" fill="#0b0b0d"/><svg x="42" y="70" width="300" height="208" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">${scene(sc,uid)}</svg>
+  <rect x="42" y="278" width="300" height="24" fill="#000"/><g font-size="12" font-weight="700" fill="#fff"><text x="52" y="295">${info[0]}</text><text x="106" y="295">${info[1]}</text><text x="146" y="295">${info[2]}</text></g><g stroke="#888" stroke-width="1.5"><path d="M190 290H290M190 286V294M214 286V294M240 284V296M265 286V294M290 286V294"/></g><path d="M${240+info[3]*25} 280 l-4 -0 l4 6 l4 -6z" fill="#ffd34d"/>
+  <circle cx="458" cy="100" r="24" fill="#33353c"/><g stroke="#55575e" stroke-width="2"><path d="M458 78v6M458 116v6M436 100h6M474 100h6"/></g><circle cx="396" cy="100" r="15" fill="#33353c"/><text x="396" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">±</text>
+  <circle cx="408" cy="178" r="13" fill="#33353c"/><circle cx="408" cy="178" r="5" fill="#55575e"/><rect x="452" y="138" width="36" height="20" rx="10" fill="#33353c"/><text x="470" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ISO</text>
+  <circle cx="440" cy="260" r="36" fill="#2c2e34"/><circle cx="440" cy="260" r="14" fill="#33353c"/><text x="440" y="264" text-anchor="middle" font-size="9" fill="#ccc">OK</text><rect x="452" y="214" width="36" height="20" rx="10" fill="#33353c"/><text x="470" y="228" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">AF</text>${o}${marks}</svg>`}
+
+function tasks(){
+  for(const b of $('dsel').children)b.setAttribute('aria-pressed',b.dataset.k===dev);
+  $('tasks').innerHTML=TK.map((t,i)=>{const s=ST[dev][t.id];let n=0;
+    return `<section class="task" id="d-${t.id}"><div class="wrap"><div class="mock">${dev==='cm'?camera(t.id,'u'+i):phone(dev,t.id,'u'+i)}</div><div><div class="kick">${t.k}</div><h2>${t.h}</h2><p class="why">${t.w}</p><ol class="steps">${s.map(x=>{const lab=x[1]?String(++n):'';return `<li><i class="${x[1]?'':'o'}">${x[1]?n:'+'}</i><span>${x[0]}</span></li>`}).join('')}</ol><p class="more">Why it works: <a href="#${t.l}">${t.ln}</a></p></div></div></section>`}).join('')}
+$('dsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.k;try{localStorage.setItem('shutterlab-dev',dev)}catch(e){}tasks()});
+tasks();
+
+/* glossary + tap-to-explain */
+const GL=[['Aperture','The opening in the lens. Wider lets in more light and blurs the background.'],['f-number','How aperture is written, like f/2 or f/8. Smaller number, bigger opening.'],['Shutter speed','How long the camera looks, like 1/1000 or 1 second.'],['ISO','How sensitive the camera is to light. Higher is brighter but grainier.'],['Exposure','How bright the photo turns out.'],['Stop','One step of light: twice as much, or half as much.'],['Grain','Speckles in a photo, mostly from high ISO or low light.'],['Depth of field','How much of the photo, front to back, is sharp.'],['White balance','The setting that keeps white looking white under coloured light.'],['Focal length','How zoomed in you are, in millimetres. Bigger number, closer view.'],['Golden hour','The hour after sunrise and before sunset. Warm, soft light.'],['Tripod','A three-legged stand that holds the camera perfectly still.'],['HDR','A mode that blends bright and dark shots so the sky and ground both look right.'],['RAW','A file type that keeps all the detail so you can fix it later.']];
+const GM=new Map(GL.map(([t,d])=>[t.toLowerCase(),[t,d]]));
+const rx=new RegExp('\\b('+GL.map(x=>x[0].replace(/[-/]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')\\b','i');
+for(const sec of document.querySelectorAll('#p1 .feat, #p1 .intro, #p2 .sec')){const used=new Set();
+  for(const el of sec.querySelectorAll('p, li, dd')){if(el.closest('svg,button,label,.opts'))continue;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    for(const n of nodes){if(n.parentElement.closest('.term'))continue;const m=n.nodeValue.match(rx);if(!m)continue;const key=m[1].toLowerCase();if(used.has(key)||!GM.has(key))continue;used.add(key);
+      const after=n.splitText(m.index);after.nodeValue=after.nodeValue.slice(m[1].length);const b=document.createElement('button');b.type='button';b.className='term';b.dataset.t=key;b.textContent=m[1];n.parentNode.insertBefore(b,after)}}}
+document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){const[n,d]=GM.get(t.dataset.t);$('gpT').textContent=n;$('gpD').textContent=d;$('gpop').hidden=false;return}
+  if(!e.target.closest('#gpop'))$('gpop').hidden=true});
+$('gpX').onclick=()=>{$('gpop').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('gpop').hidden=true});
+
+play();route();
+}
+</script>
+
+</body>
+</html>
